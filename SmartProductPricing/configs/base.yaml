@@ -1,0 +1,59 @@
+ seed: 42
+ data:
+   train_csv: dataset/train.csv
+   test_csv: dataset/test.csv
+   text_columns: ["title", "description", "IPQ"]
+   title_column: "title"
+   description_column: "description"
+   ipq_column: "IPQ"
+   image_url_column: "image_link"
+   id_column: "sample_id"
+   target_column: "price"
+
+ preprocessing:
+   text_clean: true
+   use_sentence_transformer: false
+   sentence_model_name: "sentence-transformers/all-MiniLM-L6-v2"
+   tfidf:
+     max_features: 50000
+     ngram_range: [1, 2]
+   svd:
+     n_components: 256
+
+ images:
+   enable: true
+   model: "openai/clip-vit-base-patch32"  # transformers CLIP
+   image_size: 224
+   batch_size: 16
+   num_workers: 0
+
+ training:
+   valid_size: 0.2
+   early_stopping_rounds: 100
+   n_estimators: 2000
+   learning_rate: 0.05
+   lgbm:
+     num_leaves: 64
+     max_depth: -1
+     subsample: 0.8
+     colsample_bytree: 0.8
+     reg_alpha: 0.0
+     reg_lambda: 0.0
+   mlp:
+     hidden_sizes: [512, 256]
+     dropout: 0.2
+     epochs: 10
+     batch_size: 128
+     lr: 0.001
+
+ outputs:
+   models_dir: models
+   preprocessor_path: models/preprocessor.joblib
+   text_model_path: models/text_model.pkl
+   image_model_path: models/image_model.pkl
+   lgb_model_path: models/lgb_model.pkl
+   mlp_model_path: models/mlp_model.pt
+   ensemble_model_path: models/ensemble_model.pkl
+   predictions_csv: dataset/test_out.csv
+
+
